@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kala - Kalender & Jurnal Minimalis</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme"> <!-- Default dark-theme -->
+  
+  <!-- Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Kala</span>
+      </div>
+      <nav class="desktop-nav">
+        <button class="nav-link active" data-target="home">Dashboard</button>
+        <button class="nav-link" data-target="calendar">Kalender</button>
+        <button class="nav-link" data-target="notes">Catatan</button>
+        <button class="nav-link" data-target="journal">Jurnal</button>
+        <button class="nav-link" data-target="settings">Settings</button>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Ubah Tema">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun-icon"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-link active" data-target="home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="mobile-nav-link" data-target="calendar">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Kalender</span>
+    </button>
+    <button class="mobile-nav-link" data-target="notes">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      <span>Catatan</span>
+    </button>
+    <button class="mobile-nav-link" data-target="journal">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+      <span>Jurnal</span>
+    </button>
+    <button class="mobile-nav-link" data-target="settings">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="main-content">
+    <div class="content-container">
+
+      <!-- 1. TAB: DASHBOARD / HOME -->
+      <section id="tab-home" class="tab-pane active">
+        <div class="dashboard-grid">
+          <!-- Left: Today Summary -->
+          <div class="card today-card animate-fade-in">
+            <div class="card-header">
+              <span class="badge">HARI INI</span>
+              <h2 id="dashboard-date" class="date-title">Sabtu, 15 Agustus 2026</h2>
+            </div>
+            <div class="card-body">
+              <div class="today-status-row">
+                <div class="status-indicator">
+                  <span class="status-label">Status Aktivitas:</span>
+                  <div id="today-mark-display" class="mark-badge empty">Belum dicoret</div>
+                </div>
+                <div class="status-quick-actions">
+                  <button id="today-btn-success" class="action-btn success-btn">✓ Berhasil</button>
+                  <button id="today-btn-fail" class="action-btn fail-btn">✗ Gagal</button>
+                </div>
+              </div>
+              
+              <div class="divider"></div>
+              
+              <div class="today-note-section">
+                <h3>Catatan Singkat</h3>
+                <div id="today-note-preview" class="note-previewempty">Tidak ada catatan untuk hari ini. Klik untuk menambahkan.</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="today-journal-section">
+                <h3>Jurnal Harian</h3>
+                <div id="today-journal-preview" class="journal-previewempty">Belum ada tulisan jurnal hari ini. Tulis jurnal harian Anda untuk merekam momen penting.</div>
+                <button id="today-journal-btn" class="btn btn-secondary btn-sm mt-3">Tulis Jurnal</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Statistics & Quick Summary -->
+          <div class="card stats-card animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="card-header">
+              <h2>Statistik Bulan Ini</h2>
+              <p id="stats-month-label" class="sub-text">Agustus 2026</p>
+            </div>
+            <div class="card-body">
+              <div class="stats-visual">
+                <!-- SVG Progress Circle -->
+                <div class="progress-ring-container">
+                  <svg class="progress-ring" width="120" height="120">
+                    <circle class="progress-ring-bg" stroke="var(--bg-card-border)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                    <circle id="stats-progress-bar" class="progress-ring-bar" stroke="var(--color-primary-blue)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                  </svg>
+                  <div class="progress-text">
+                    <span id="stats-percentage">0%</span>
+                    <small>Sukses</small>
+                  </div>
+                </div>
+              </div>
+              <div class="stats-details">
+                <div class="stat-item">
+                  <span class="stat-color success-color"></span>
+                  <span class="stat-name">Berhasil (Biru)</span>
+                  <strong id="stats-success-count">0 Hari</strong>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-color fail-color"></span>
+                  <span class="stat-name">Gagal (Merah)</span>
+                  <strong id="stats-fail-count">0 Hari</strong>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-color unmarked-color"></span>
+                  <span class="stat-name">Tanpa Coretan</span>
+                  <strong id="stats-unmarked-count">0 Hari</strong>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="stats-message">
+                <p id="stats-motivational-quote">Mulailah mencatat aktivitas harian Anda untuk melihat perkembangan produktivitas!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TAB: KALENDER -->
+      <section id="tab-calendar" class="tab-pane">
+        <div class="calendar-container animate-fade-in">
+          <!-- Calendar Header -->
+          <div class="calendar-header">
+            <div class="month-selector">
+              <button id="prev-month-btn" class="icon-btn" title="Bulan Sebelumnya">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <h2 id="calendar-month-year">Agustus 2026</h2>
+              <button id="next-month-btn" class="icon-btn" title="Bulan Berikutnya">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+            <button id="today-btn" class="btn btn-secondary">Hari Ini</button>
+          </div>
+
+          <!-- Calendar Grid -->
+          <div class="calendar-grid-wrapper">
+            <div class="weekdays-grid">
+              <div>Sen</div>
+              <div>Sel</div>
+              <div>Rab</div>
+              <div>Kam</div>
+              <div>Jum</div>
+              <div>Sab</div>
+              <div>Min</div>
+            </div>
+            <div id="calendar-days" class="days-grid">
+              <!-- Days will be inserted by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Calendar Legend -->
+          <div class="calendar-legend">
+            <div class="legend-item"><span class="legend-dot success"></span> Aktivitas Berhasil</div>
+            <div class="legend-item"><span class="legend-dot fail"></span> Aktivitas Gagal</div>
+            <div class="legend-item"><span class="legend-dot note"></span> Memiliki Catatan</div>
+            <div class="legend-item"><span class="legend-dot journal"></span> Memiliki Jurnal</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TAB: CATATAN -->
+      <section id="tab-notes" class="tab-pane">
+        <div class="notes-container animate-fade-in">
+          <div class="section-header">
+            <h2>Arsip Catatan Harian</h2>
+            <div class="search-bar-container">
+              <input type="text" id="notes-search-input" placeholder="Cari catatan..." class="form-control search-input">
+            </div>
+          </div>
+
+          <div id="notes-list" class="notes-grid">
+            <!-- Notes list will be inserted by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TAB: JURNAL -->
+      <section id="tab-journal" class="tab-pane">
+        <div class="journal-layout animate-fade-in">
+          <!-- Left: Sidebar Search & Entry List -->
+          <div class="journal-sidebar">
+            <div class="sidebar-search">
+              <input type="text" id="journal-search-input" placeholder="Cari isi jurnal..." class="form-control search-input">
+              <button id="journal-search-clear" class="btn-clear-search" style="display: none;">✕</button>
+            </div>
+            <div class="sidebar-header-row">
+              <h3>Daftar Jurnal</h3>
+            </div>
+            <div id="journal-sidebar-list" class="journal-list">
+              <!-- Journal list item rows -->
+            </div>
+          </div>
+
+          <!-- Right: Journal Editor & View Pane -->
+          <div class="journal-workspace">
+            <div class="workspace-header">
+              <div class="workspace-date-info">
+                <h2 id="workspace-date-label">15 Agustus 2026</h2>
+                <span id="workspace-day-label">Sabtu</span>
+              </div>
+              <div class="workspace-actions">
+                <button id="journal-edit-mode-btn" class="btn btn-secondary btn-sm">Edit Jurnal</button>
+                <button id="journal-view-mode-btn" class="btn btn-secondary btn-sm active" style="display:none;">Pratinjau</button>
+              </div>
+            </div>
+
+            <!-- View Mode -->
+            <div id="journal-view-pane" class="journal-body-view">
+              <div id="journal-rendered-content" class="markdown-preview empty-journal">
+                Pilih tanggal di sebelah kiri atau klik tombol "Edit" untuk mulai menulis jurnal hari ini.
+              </div>
+            </div>
+
+            <!-- Edit Mode -->
+            <div id="journal-edit-pane" class="journal-body-edit" style="display: none;">
+              <div class="markdown-toolbar">
+                <button class="toolbar-btn" data-markdown="bold" title="Tebal (Ctrl+B)"><strong>B</strong></button>
+                <button class="toolbar-btn" data-markdown="italic" title="Miring (Ctrl+I)"><em>I</em></button>
+                <button class="toolbar-btn" data-markdown="heading" title="Judul">H</button>
+                <button class="toolbar-btn" data-markdown="list" title="Daftar Bulatan">- List</button>
+              </div>
+              <textarea id="journal-textarea" class="form-control journal-editor" placeholder="Tuliskan pengalaman Anda hari ini... (Mendukung Markdown sederhana seperti **tebal**, *miring*, dan daftar -)"></textarea>
+              <div class="editor-footer">
+                <span class="save-status" id="journal-save-status">Semua perubahan disimpan ke database.</span>
+                <div class="editor-buttons">
+                  <button id="journal-cancel-btn" class="btn btn-secondary">Batal</button>
+                  <button id="journal-save-btn" class="btn btn-primary">Simpan Jurnal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TAB: SETTINGS -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="settings-container max-w-md animate-fade-in">
+          <h2>Pengaturan Aplikasi</h2>
+          <div class="divider"></div>
+          
+          <div class="settings-group">
+            <h3>Visual & Tema</h3>
+            <div class="setting-item">
+              <div class="setting-info">
+                <strong>Mode Gelap (Dark Mode)</strong>
+                <p class="sub-text">Gunakan latar belakang gelap yang nyaman di mata.</p>
+              </div>
+              <div class="setting-control">
+                <label class="switch">
+                  <input type="checkbox" id="settings-theme-checkbox" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3>Manajemen Data</h3>
+            <div class="setting-item vertical">
+              <div class="setting-info">
+                <strong>Ekspor Data Aplikasi</strong>
+                <p class="sub-text">Unduh seluruh catatan, jurnal, dan data tanda silang dalam format JSON.</p>
+              </div>
+              <button id="settings-export-btn" class="btn btn-secondary w-full mt-2">Unduh Data (JSON)</button>
+            </div>
+
+            <div class="setting-item vertical mt-4">
+              <div class="setting-info">
+                <strong>Reset Database</strong>
+                <p class="sub-text danger-text">Tindakan ini akan menghapus semua data Anda secara permanen dan tidak dapat dibatalkan.</p>
+              </div>
+              <button id="settings-reset-btn" class="btn btn-danger w-full mt-2">Hapus Semua Data</button>
+            </div>
+          </div>
+
+          <div class="settings-group mt-6">
+            <h3>Tentang Kala</h3>
+            <p class="sub-text">Kala adalah aplikasi kalender minimalist yang dirancang untuk membantu Anda memantau kebiasaan, menulis catatan harian, dan merenungkan hari-hari Anda dengan jurnal Markdown.</p>
+            <p class="sub-text mt-2">Versi 1.0.0 &bull; Dibuat dengan cinta menggunakan Vanilla HTML, CSS, dan JS.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- DAILY DETAIL MODAL -->
+  <div id="day-modal" class="modal-backdrop">
+    <div class="modal-content animate-scale-up">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-date-title">Senin, 15 Agustus 2026</h2>
+          <p id="modal-date-sub" class="sub-text">Detail hari</p>
+        </div>
+        <button id="modal-close-btn" class="modal-close-btn" title="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- 1. Cross Mark selection -->
+        <div class="modal-section">
+          <h3>Evaluasi Harian</h3>
+          <p class="section-desc">Coret tanggal untuk menandai keberhasilan aktivitas atau tugas Anda hari ini.</p>
+          <div class="mark-options">
+            <button class="mark-opt-btn success" data-status="success">
+              <div class="icon-circle">✓</div>
+              <span>Berhasil (Biru)</span>
+            </button>
+            <button class="mark-opt-btn fail" data-status="fail">
+              <div class="icon-circle">✗</div>
+              <span>Gagal (Merah)</span>
+            </button>
+            <button class="mark-opt-btn clear active" data-status="clear">
+              <div class="icon-circle">∅</div>
+              <span>Hapus Coretan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 2. Short Note input -->
+        <div class="modal-section">
+          <h3>Catatan Singkat</h3>
+          <input type="text" id="modal-note-input" class="form-control" placeholder="Tulis catatan singkat hari ini (misal: Selesai lari pagi, meeting jam 9)...">
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 3. Daily Journal quick view/button -->
+        <div class="modal-section">
+          <h3>Jurnal Harian</h3>
+          <div id="modal-journal-preview" class="modal-journal-box empty">
+            Belum ada jurnal untuk hari ini.
+          </div>
+          <button id="modal-edit-journal-btn" class="btn btn-secondary btn-sm mt-2">Buka Editor Jurnal</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-save-btn" class="btn btn-primary w-full">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast">Data berhasil disimpan!</div>
+
+  <!-- JS Script -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "web-calendar",
+  "version": "1.0.0",
+  "description": "A modern minimalist calendar with cross-marks, daily notes, and journals.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "calendar",
+    "notes",
+    "journal",
+    "sqlite"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}
